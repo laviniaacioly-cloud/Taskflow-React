@@ -1,6 +1,6 @@
-//vite.config.js
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { configDefaults } from "vitest/config";
 
 export default defineConfig({
   plugins: [react()],
@@ -9,19 +9,6 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: "./src/setupTests.js",
+    exclude: [...configDefaults.exclude, "e2e/**", "tests/**"],
   },
 });
-
-// ANTIGO
-// import { defineConfig } from 'vite'
-// import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-// import babel from '@rolldown/plugin-babel'
-
-// // https://vite.dev/config/
-// export default defineConfig({
-//   plugins: [
-
-//     react(),
-//     babel({ presets: [reactCompilerPreset()] })
-//   ],
-// })

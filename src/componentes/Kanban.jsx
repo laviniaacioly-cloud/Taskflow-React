@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import Header from "./Header";
 import api, { mensagensDeErro } from "../api";
@@ -88,9 +87,7 @@ function Kanban() {
 
       await api.delete(`/prioridades/${prioridade.id}`);
 
-      setPrioridades((atuais) =>
-        atuais.filter((p) => p.id !== prioridade.id),
-      );
+      setPrioridades((atuais) => atuais.filter((p) => p.id !== prioridade.id));
 
       if (filtroPrioridade === prioridade.descricao.toLowerCase()) {
         setFiltroPrioridade("todas");
@@ -145,8 +142,7 @@ function Kanban() {
 
   useEffect(() => {
     const quantidadeAFazer = tarefas.filter(
-      (tarefa) =>
-        tarefa.coluna === "afazer" || tarefa.coluna === "andamento",
+      (tarefa) => tarefa.coluna === "afazer" || tarefa.coluna === "andamento",
     ).length;
 
     if (quantidadeAFazer > 0) {
@@ -191,17 +187,12 @@ function Kanban() {
         const resposta = await api.put(`/tarefas/${dados.id}`, dados);
 
         setTarefas((tarefasAtuais) =>
-          tarefasAtuais.map((t) =>
-            t.id === dados.id ? resposta.data : t,
-          ),
+          tarefasAtuais.map((t) => (t.id === dados.id ? resposta.data : t)),
         );
       } else {
         const resposta = await api.post("/tarefas", dados);
 
-        setTarefas((tarefasAtuais) => [
-          ...tarefasAtuais,
-          resposta.data,
-        ]);
+        setTarefas((tarefasAtuais) => [...tarefasAtuais, resposta.data]);
       }
     } catch (err) {
       const mensagens = mensagensDeErro(err);
@@ -222,9 +213,7 @@ function Kanban() {
 
       await api.delete(`/tarefas/${id}`);
 
-      setTarefas((tarefasAtuais) =>
-        tarefasAtuais.filter((t) => t.id !== id),
-      );
+      setTarefas((tarefasAtuais) => tarefasAtuais.filter((t) => t.id !== id));
 
       if (tarefaComentarios?.id === id) {
         fecharComentarios();
@@ -271,9 +260,7 @@ function Kanban() {
       });
 
       setTarefas((tarefasAtuais) =>
-        tarefasAtuais.map((t) =>
-          t.id === id ? resposta.data : t,
-        ),
+        tarefasAtuais.map((t) => (t.id === id ? resposta.data : t)),
       );
     } catch (err) {
       const mensagens = mensagensDeErro(err);
@@ -330,9 +317,7 @@ function Kanban() {
         )}
 
         {erro && (
-          <p style={{ textAlign: "center", color: "#EF4444" }}>
-            {erro}
-          </p>
+          <p style={{ textAlign: "center", color: "#EF4444" }}>{erro}</p>
         )}
 
         <div className="filtro-prioridade">
@@ -382,9 +367,7 @@ function Kanban() {
               <h3>A Fazer</h3>
 
               <div className="kanban-header-acoes">
-                <span className="kanban-contador">
-                  {quantidadeAFazer}
-                </span>
+                <span className="kanban-contador">{quantidadeAFazer}</span>
 
                 <button
                   className="kanban-btn-add"
@@ -419,9 +402,7 @@ function Kanban() {
               <h3>Em Andamento</h3>
 
               <div className="kanban-header-acoes">
-                <span className="kanban-contador">
-                  {quantidadeAndamento}
-                </span>
+                <span className="kanban-contador">{quantidadeAndamento}</span>
 
                 <button
                   className="kanban-btn-add"
@@ -456,9 +437,7 @@ function Kanban() {
               <h3>Concluído</h3>
 
               <div className="kanban-header-acoes">
-                <span className="kanban-contador">
-                  {quantidadeConcluido}
-                </span>
+                <span className="kanban-contador">{quantidadeConcluido}</span>
 
                 <button
                   className="kanban-btn-add"
@@ -499,10 +478,7 @@ function Kanban() {
 
           <div className="legenda-prioridades-lista">
             {prioridades.map((prioridade) => (
-              <div
-                className="legenda-prioridade-item"
-                key={prioridade.id}
-              >
+              <div className="legenda-prioridade-item" key={prioridade.id}>
                 <span
                   className="legenda-prioridade-cor"
                   style={{
@@ -547,6 +523,7 @@ function Kanban() {
           coluna={colunaAtiva}
           prioridades={prioridades}
           projetos={projetos}
+          usuarios={usuarios}
         />
 
         {/* MODAL DE PRIORIDADE */}
