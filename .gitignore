@@ -33,4 +33,4 @@ dist-ssr
 /playwright/.auth/
 
 # Usuário dos testes E2E
-e2e/.env
+e2e.env
